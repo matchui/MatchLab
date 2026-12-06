@@ -1,0 +1,44 @@
+load("@rules_apple//apple:apple.bzl", "local_provisioning_profile")
+load("@rules_apple//apple:ios.bzl", "ios_application")
+load("@rules_swift//swift:swift.bzl", "swift_library")
+load("//tools/bazel:apple.bzl", "TEAM_ID")
+
+package(default_visibility = ["//visibility:public"])
+
+local_provisioning_profile(
+    name = "MatchLabWildcardProfile",
+    profile_name = "iOS Team Provisioning Profile: *",
+    team_id = TEAM_ID,
+)
+
+swift_library(
+    name = "MatchLabLib",
+    srcs = glob(["Sources/**/*.swift"]) + [
+        "//OnlyTrails:match_schema_swift",
+        "//OnlyTrails:match_ui_shared_sources",
+    ],
+    module_name = "MatchLab",
+)
+
+ios_application(
+    name = "MatchLab",
+    bundle_id = "com.onlytrails.matchlab",
+    families = [
+        "ipad",
+        "iphone",
+    ],
+    infoplists = ["Info.plist"],
+    minimum_os_version = "18.0",
+    provisioning_profile = select({
+        "//tools/bazel:simulator": None,
+        "//conditions:default": ":MatchLabWildcardProfile",
+    }),
+    resources = glob(
+        [
+            "Resources/agent.js",
+            "Resources/local-config.json",
+        ],
+        allow_empty = True,
+    ),
+    deps = [":MatchLabLib"],
+)

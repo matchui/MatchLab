@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+build/
+DerivedData/
+Resources/local-config.json
+Resources/agent.js
