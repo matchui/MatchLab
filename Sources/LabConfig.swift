@@ -9,7 +9,7 @@ struct LabConfig: Codable, Equatable {
 
     static let defaultBaseUrl = "https://api.fireworks.ai/inference/v1"
     static let defaultModelId = "auto"
-    static let defaultScribeUrl = "ws://QQSs-Laptop.local:8723/v2/aiservices/scribe/live"
+    static let defaultScribeUrl = ""
 
     private static let defaultsKey = "matchlab.config.v2"
 
